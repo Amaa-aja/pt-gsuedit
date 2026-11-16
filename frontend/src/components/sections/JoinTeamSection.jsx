@@ -1,0 +1,49 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+
+const MotionLink = motion.create(Link);
+
+export default function JoinTeamSection() {
+    return (
+        <section className="pt-6 pb-12 md:pt-8 md:pb-20 lg:pt-10 lg:pb-24 bg-white font-sans" id="recruit-section">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                {/* Full-width image (people on grass) with dark overlay */}
+                <motion.div 
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                    className="relative w-full h-80 sm:h-96 md:h-[480px] rounded-3xl overflow-hidden shadow-xl group"
+                >
+                    <img 
+                        src="/assets/images/recruit-hero.jpg" 
+                        alt="Tim profesional PT GSU" 
+                        className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                    />
+                    
+                    {/* Dark overlay */}
+                    <div className="absolute inset-0 bg-black/45 group-hover:bg-black/50 transition-colors duration-300"></div>
+
+                    {/* Centered Content: Large italic serif text "Lorem Ipsum Dolor" and "EXPLORE" button */}
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-10 space-y-6">
+                        <h3 className="font-serif font-semibold text-3xl sm:text-5xl md:text-6xl text-white font-normal drop-shadow-md tracking-wide">
+                            Join Our Team
+                        </h3>
+
+                        <MotionLink
+                            to="/recruit"
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.95 }}
+                            className="px-8 py-2.5 text-xs font-semibold tracking-[0.2em] uppercase border border-white text-white hover:bg-white hover:text-charcoal rounded-full transition-all duration-300 backdrop-blur-xs inline-block"
+                            aria-label="Explore careers at GSU"
+                        >
+                            EXPLORE
+                        </MotionLink>
+                    </div>
+                </motion.div>
+            </div>
+        </section>
+    );
+}

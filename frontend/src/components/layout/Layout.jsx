@@ -1,0 +1,38 @@
+import React, { useState } from 'react';
+import { Outlet } from 'react-router-dom';
+import Navbar from './Navbar';
+import Footer from './Footer';
+import ContactModal from '../modals/ContactModal';
+
+export default function Layout() {
+    const [isContactOpen, setIsContactOpen] = useState(false);
+    const [contactDepartment, setContactDepartment] = useState('beauty');
+
+    const openContact = (department = 'beauty') => {
+        setContactDepartment(department);
+        setIsContactOpen(true);
+    };
+    const closeContact = () => setIsContactOpen(false);
+
+    return (
+        <div className="min-h-screen bg-white text-charcoal flex flex-col font-sans selection:bg-blue-600 selection:text-white">
+            {/* Fixed Navigation Bar */}
+            <Navbar onOpenContact={openContact} />
+
+            {/* Main Page Outlet — pages start at the top so the floating navbar overlays the hero */}
+            <main className="flex-1 w-full">
+                <Outlet context={{ openContact }} />
+            </main>
+
+            {/* Global Footer */}
+            <Footer onOpenContact={openContact} />
+
+            {/* Global Contact Modal */}
+            <ContactModal 
+                isOpen={isContactOpen} 
+                onClose={closeContact} 
+                initialDepartment={contactDepartment}
+            />
+        </div>
+    );
+}
