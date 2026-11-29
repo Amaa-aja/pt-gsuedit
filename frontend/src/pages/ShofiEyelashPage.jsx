@@ -117,7 +117,7 @@ export default function ShofiEyelashPage() {
     return (
         <div className="shofi-page w-full font-sans bg-white text-charcoal">
             {/* 1. HERO SECTION */}
-            <section className="hero-fullscreen relative w-full h-screen min-h-screen flex flex-col items-center justify-center overflow-hidden bg-charcoal">
+            <section className="hero-fullscreen relative w-full flex flex-col items-center justify-center overflow-hidden bg-charcoal">
                 {/* Background lash photo */}
                 <div className="hero-media absolute inset-0 w-full h-full z-0">
                     <img 
@@ -130,7 +130,7 @@ export default function ShofiEyelashPage() {
                 </div>
 
                 <motion.div
-                    className="relative z-10 text-center text-white px-4 sm:px-6 max-w-3xl mx-auto flex flex-col items-center"
+                    className="relative z-10 w-full max-w-3xl mx-auto px-4 sm:px-6 flex flex-col items-center text-center text-white"
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, ease: 'easeOut' }}
@@ -148,7 +148,7 @@ export default function ShofiEyelashPage() {
                         onClick={openBooking}
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.95 }}
-                        className="px-8 sm:px-10 py-3.5 bg-white text-charcoal hover:bg-neutral-100 text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase rounded-full transition-all duration-300 shadow-md cursor-pointer"
+                        className="max-w-full px-6 sm:px-10 py-3.5 bg-white text-charcoal hover:bg-neutral-100 text-[11px] sm:text-sm font-semibold tracking-[0.14em] sm:tracking-[0.2em] uppercase rounded-full transition-all duration-300 shadow-md cursor-pointer"
                     >
                         BOOK AN APPOINTMENT
                     </motion.button>
@@ -156,9 +156,9 @@ export default function ShofiEyelashPage() {
             </section>
 
             {/* 2. ABOUT: Elevating Your Natural Beauty */}
-            <section className="py-16 md:py-24 bg-white" id="about-shofi">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <section className="py-12 sm:py-16 md:py-24 bg-white" id="about-shofi">
+                <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
                         
                         {/* Left Column: Text */}
                         <motion.div
@@ -190,7 +190,7 @@ export default function ShofiEyelashPage() {
                             data-aos="fade-left"
                             data-aos-delay="100"
                         >
-                            <div className="relative w-full aspect-[3/4] rounded-3xl overflow-hidden shadow-xl group">
+                            <div className="relative w-full aspect-[4/3] sm:aspect-[3/4] rounded-3xl overflow-hidden shadow-xl group">
                                 <img 
                                     src="/assets/images/Slash_Image.png" 
                                     alt="Shofi Eyelash Beauty Treatment" 
@@ -205,12 +205,12 @@ export default function ShofiEyelashPage() {
             </section>
 
             {/* 3. OUR SERVICES: 2x2 Grid (matching screenshot) */}
-            <section className="py-16 md:py-24 bg-[#fbfbfb]" id="services">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <section className="py-12 sm:py-16 md:py-24 bg-[#fbfbfb]" id="services">
+                <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                     
                     {/* Centered Heading */}
                     <motion.div
-                        className="text-center mb-12 sm:mb-16"
+                        className="text-center mb-8 sm:mb-12 lg:mb-16"
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
@@ -237,7 +237,7 @@ export default function ShofiEyelashPage() {
                         </div>
                     ) : (
                         <motion.div
-                            className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto"
+                            className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 w-full max-w-5xl mx-auto"
                             variants={gridVariants}
                             initial="hidden"
                             whileInView="show"
@@ -251,7 +251,7 @@ export default function ShofiEyelashPage() {
                                     data-aos="fade-up"
                                     data-aos-delay={idx % 2 === 0 ? 0 : 150}
                                 >
-                                    <div className="h-56 sm:h-64 overflow-hidden bg-neutral-100">
+                                    <div className="h-48 sm:h-64 overflow-hidden bg-neutral-100">
                                         <img 
                                             src={srv.image} 
                                             alt={srv.name} 
@@ -259,10 +259,10 @@ export default function ShofiEyelashPage() {
                                             loading="lazy"
                                         />
                                     </div>
-                                    <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                                    <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between">
                                         <div>
-                                            <div className="flex items-baseline justify-between gap-4 mb-2.5">
-                                                <h3 className="font-serif text-lg sm:text-xl font-medium text-charcoal">
+                                            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 mb-2.5">
+                                                <h3 className="font-serif text-base sm:text-xl font-medium text-charcoal break-words">
                                                     {srv.name}
                                                 </h3>
                                                 <span className="text-xs sm:text-sm font-semibold text-[#b08556] tracking-wide whitespace-nowrap">
@@ -288,13 +288,13 @@ export default function ShofiEyelashPage() {
             <NailArtDecoratorSection />
 
             {/* 6. REVIEWS SECTION: Berikan Ulasan Anda + Ulasan Pelanggan */}
-            <section className="py-16 md:py-24 bg-white text-charcoal" id="reviews">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <section className="py-12 sm:py-16 md:py-24 bg-white text-charcoal" id="reviews">
+                <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
 
                         {/* Left Col: Form "Berikan Ulasan Anda" */}
                         <motion.div
-                            className="lg:col-span-4 min-w-0 bg-[#fbfbfb] border border-gray-200 p-6 sm:p-7 rounded-3xl shadow-sm"
+                            className="w-full min-w-0 lg:col-span-4 bg-[#fbfbfb] border border-gray-200 p-5 sm:p-7 rounded-3xl shadow-sm"
                             initial={{ opacity: 0, y: 40 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.2 }}
@@ -387,7 +387,7 @@ export default function ShofiEyelashPage() {
                         </motion.div>
 
                         {/* Right Col: "Ulasan Pelanggan" */}
-                        <div className="lg:col-span-8 min-w-0 space-y-6" data-aos="fade-left" data-aos-delay="100">
+                        <div className="w-full min-w-0 lg:col-span-8 space-y-5 sm:space-y-6" data-aos="fade-left" data-aos-delay="100">
                             <motion.div
                                 initial={{ opacity: 0, y: 40 }}
                                 whileInView={{ opacity: 1, y: 0 }}
@@ -413,7 +413,7 @@ export default function ShofiEyelashPage() {
                                 </div>
                             ) : (
                                 <motion.div
-                                    className="grid grid-cols-1 sm:grid-cols-3 gap-4"
+                                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
                                     variants={gridVariants}
                                     initial="hidden"
                                     whileInView="show"
