@@ -163,7 +163,7 @@ export default function Navbar({ onOpenContact }) {
                                     />
                                 </span>
                                 <span className={`absolute bottom-0 left-0 h-[1.5px] transition-all duration-300 ${
-                                    location.pathname === '/distribution' || location.pathname === '/shofi-eyelash'
+                                    location.pathname === '/distribution' || location.pathname === '/shofi-eyelash' || location.pathname === '/partnership'
                                         ? 'w-full'
                                         : 'w-0 group-hover/units:w-full'
                                 } ${underlineClass}`} />
@@ -192,6 +192,17 @@ export default function Navbar({ onOpenContact }) {
                                         }`}
                                     >
                                         <span>Cosmetic Distribution</span>
+                                        <ArrowRight size={14} className="opacity-50" />
+                                    </Link>
+                                    <Link
+                                        to="/partnership"
+                                        className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-semibold tracking-[0.12em] uppercase transition-colors ${
+                                            location.pathname === '/partnership'
+                                                ? 'bg-black/5 text-black'
+                                                : 'text-gray-700 hover:text-black hover:bg-black/5'
+                                        }`}
+                                    >
+                                        <span>Partnership</span>
                                         <ArrowRight size={14} className="opacity-50" />
                                     </Link>
                                 </div>
@@ -299,6 +310,9 @@ export default function Navbar({ onOpenContact }) {
                         </Link>
                         <Link to="/distribution" className="block px-3 py-2 text-xs font-medium text-gray-600 hover:text-charcoal hover:bg-neutral-100/70 rounded-xl transition" onClick={() => setIsOpen(false)}>
                             • Cosmetic Distribution
+                        </Link>
+                        <Link to="/partnership" className="block px-3 py-2 text-xs font-medium text-gray-600 hover:text-charcoal hover:bg-neutral-100/70 rounded-xl transition" onClick={() => setIsOpen(false)}>
+                            • Partnership
                         </Link>
                     </div>
                     <Link to="/recruit" className="flex items-center justify-between px-3.5 py-3 text-xs font-semibold tracking-[0.16em] uppercase text-charcoal hover:text-black hover:bg-neutral-100/70 rounded-xl transition" onClick={() => setIsOpen(false)}>

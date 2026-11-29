@@ -10,6 +10,7 @@ import HomePage from './pages/HomePage';
 import ShofiEyelashPage from './pages/ShofiEyelashPage';
 import LogisticsDistributionPage from './pages/LogisticsDistributionPage';
 import RecruitPage from './pages/RecruitPage';
+import PartnershipPage from './pages/PartnershipPage';
 
 // Admin Layout & Page Views
 import AdminLayout from './components/layout/AdminLayout';
@@ -93,6 +94,7 @@ export default function App() {
                     <Route path="/distribution" element={<LogisticsDistributionPage />} />
                     <Route path="/logistics-distribution" element={<Navigate to="/distribution" replace />} />
                     <Route path="/recruit" element={<RecruitPage />} />
+                    <Route path="/partnership" element={<PartnershipPage />} />
                     {/* Fallback route */}
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Route>

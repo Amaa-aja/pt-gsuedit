@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { Handshake } from 'lucide-react';
 
 const MotionLink = motion.create(Link);
 
@@ -23,12 +24,22 @@ export default function BusinessUnitsSection() {
             image: '/assets/images/distribution-products.jpg',
             route: '/distribution',
             animClass: 'animate-float-delayed'
+        },
+        {
+            id: 'partnership',
+            title: 'Partnership',
+            subtitle: 'PELUANG KERJASAMA RUKO & INVESTOR',
+            description: 'Punya ruko kosong atau dana menganggur? Bangun cabang Shofi Eyelash bersama kami. Kamu jadi partner, kami yang jalankan semuanya.',
+            // TODO: ganti dengan foto asli dari client
+            image: null,
+            route: '/partnership',
+            animClass: 'animate-float'
         }
     ];
 
     return (
         <section className="py-12 md:py-20 lg:py-24 bg-[#1f1f1f] text-white font-sans overflow-hidden" id="units">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Title */}
                 <motion.h2
                     className="font-serif text-3xl sm:text-4xl text-center font-normal tracking-wide mb-12 sm:mb-16 text-white"
@@ -40,10 +51,10 @@ export default function BusinessUnitsSection() {
                     Our Business Units
                 </motion.h2>
 
-                {/* 2 Equal-height Cards Grid with Antigravity Floating Animation */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-4xl mx-auto items-stretch">
+                {/* 3 Equal-height Cards Grid — desktop 3-col, tablet 2-col, mobile 1-col */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
                     {units.map((unit, idx) => (
-                        <motion.div 
+                        <motion.div
                             key={unit.id}
                             initial={{ opacity: 0, y: 40 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -51,14 +62,24 @@ export default function BusinessUnitsSection() {
                             transition={{ duration: 0.6, delay: idx * 0.15, ease: "easeOut" }}
                             className={`bg-white text-charcoal rounded-3xl overflow-hidden shadow-xl flex flex-col transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 ${unit.animClass} h-full`}
                         >
-                            {/* Card Image: Full bleed */}
-<div className="w-full h-60 sm:h-64 overflow-hidden shrink-0">
-                                <img 
-                                    src={unit.image} 
-                                    alt={unit.title} 
-                                    className="w-full h-full object-cover object-center rounded-t-3xl transition-transform duration-700 group-hover:scale-105"
-                                    loading="lazy"
-                                />
+                            {/* Card Image: Full bleed, or elegant placeholder for Partnership */}
+                            <div className="w-full h-60 sm:h-64 overflow-hidden shrink-0">
+                                {unit.image ? (
+                                    <img
+                                        src={unit.image}
+                                        alt={unit.title}
+                                        className="w-full h-full object-cover object-center rounded-t-3xl transition-transform duration-700 group-hover:scale-105"
+                                        loading="lazy"
+                                    />
+                                ) : (
+                                    /* Elegant placeholder — TODO: ganti dengan foto asli dari client */
+                                    <div className="w-full h-full rounded-t-3xl bg-gradient-to-br from-[#1a1a2e] via-[#16213e] to-[#0f3460] flex flex-col items-center justify-center gap-3">
+                                        <div className="w-16 h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
+                                            <Handshake size={32} className="text-white/80" />
+                                        </div>
+                                        <span className="text-white/40 text-[10px] tracking-[0.25em] uppercase font-semibold">Partnership</span>
+                                    </div>
+                                )}
                             </div>
 
                             {/* Card Content: Left aligned & balanced height */}

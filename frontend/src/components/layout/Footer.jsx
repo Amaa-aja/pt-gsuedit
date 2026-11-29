@@ -188,6 +188,18 @@ export default function Footer({ onOpenContact }) {
                                 <li>
                                     <button 
                                         type="button" 
+                                        onClick={() => handleQuickLink('/partnership')}
+                                        className="group inline-flex items-center gap-1.5 text-neutral-400 hover:text-white transition-colors duration-200 cursor-pointer"
+                                    >
+                                        <span className="relative">
+                                            Partnership
+                                            <span className="absolute bottom-0 left-0 w-0 h-px bg-white transition-all duration-300 group-hover:w-full"></span>
+                                        </span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button 
+                                        type="button" 
                                         onClick={() => handleQuickLink('/recruit')}
                                         className="group inline-flex items-center gap-1.5 text-neutral-400 hover:text-white transition-colors duration-200 cursor-pointer"
                                     >

@@ -32,9 +32,7 @@ const DEPARTMENTS = [
 
 // ─── Jam Operasional ──────────────────────────────────────────────────────────
 const OPERATING_HOURS = [
-    { day: 'Senin – Jumat', hours: '09.00 – 20.00 WIB' },
-    { day: 'Sabtu', hours: '09.00 – 19.00 WIB' },
-    { day: 'Minggu / Libur', hours: '10.00 – 17.00 WIB' },
+    { day: 'Senin – Minggu', hours: '10.00 – 19.00 WIB' },
 ];
 
 export default function ContactModal({ isOpen, onClose, initialDepartment = 'beauty' }) {
