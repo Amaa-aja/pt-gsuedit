@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Handshake } from 'lucide-react';
 
 const MotionLink = motion.create(Link);
 
@@ -14,7 +13,8 @@ export default function BusinessUnitsSection() {
             description: 'Hadir menyempurnakan penampilan Anda melalui layanan estetika profesional: eyelash extension, sulam alis & bibir, foot spa, hingga nail art (polos, motif, dan 3D). Dilengkapi fitur AI Nail Art Recommendation cukup unggah foto tangan Anda, dan sistem cerdas kami akan merekomendasikan gaya nail art yang paling sesuai dengan tone kulit dan selera Anda secara instan.',
             image: '/slash-logo.jpg',
             route: '/shofi-eyelash',
-            animClass: 'animate-float'
+            animClass: 'animate-float',
+            imgAlt: 'Logo Shofi Eyelash — layanan estetika profesional',
         },
         {
             id: 'cosmetic-distribution',
@@ -23,17 +23,24 @@ export default function BusinessUnitsSection() {
             description: 'Lebih dari sekadar distributor, kami adalah mitra strategis untuk bisnis kecantikan Anda. Kami mensuplai kebutuhan perlengkapan salon dan estetika berkualitas tinggi, mulai dari aneka bulu mata palsu, wig, cairan pigmentasi/tinta sulam, hingga material spesifik lainnya. Solusi rantai pasok terlengkap dan terpercaya berskala nasional.',
             image: '/assets/images/distribution-products.jpg',
             route: '/distribution',
-            animClass: 'animate-float-delayed'
+            animClass: 'animate-float-delayed',
+            imgAlt: 'Produk distribusi kosmetik PT GSU Beauty Solution',
         },
         {
             id: 'partnership',
             title: 'Partnership',
             subtitle: 'PELUANG KERJASAMA RUKO & INVESTOR',
-            description: 'Punya ruko kosong atau dana menganggur? Bangun cabang Shofi Eyelash bersama kami. Kamu jadi partner, kami yang jalankan semuanya.',
-            // TODO: ganti dengan foto asli dari client
-            image: null,
+            // Sapaan "Anda", tanpa em dash
+            description: 'Punya ruko kosong atau dana menganggur? Bangun cabang Shofi Eyelash bersama kami. Anda cukup jadi partner, kami yang jalankan semuanya.',
+            /*
+             * Photo by Bia Limova from Pexels: https://www.pexels.com/photo/business-handshake-signifying-partnership-33175648/
+             * Lisensi: Pexels Free
+             * TODO: ganti dengan foto asli dari client bila tersedia
+             */
+            image: '/assets/images/partnership/partnership-handshake.jpg',
             route: '/partnership',
-            animClass: 'animate-float'
+            animClass: 'animate-float',
+            imgAlt: 'Jabat tangan kemitraan bisnis Shofi Eyelash',
         }
     ];
 
@@ -59,30 +66,20 @@ export default function BusinessUnitsSection() {
                             initial={{ opacity: 0, y: 40 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.2 }}
-                            transition={{ duration: 0.6, delay: idx * 0.15, ease: "easeOut" }}
+                            transition={{ duration: 0.6, delay: idx * 0.15, ease: 'easeOut' }}
                             className={`bg-white text-charcoal rounded-3xl overflow-hidden shadow-xl flex flex-col transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 ${unit.animClass} h-full`}
                         >
-                            {/* Card Image: Full bleed, or elegant placeholder for Partnership */}
+                            {/* Card Image — foto penuh untuk semua card, termasuk Partnership */}
                             <div className="w-full h-60 sm:h-64 overflow-hidden shrink-0">
-                                {unit.image ? (
-                                    <img
-                                        src={unit.image}
-                                        alt={unit.title}
-                                        className="w-full h-full object-cover object-center rounded-t-3xl transition-transform duration-700 group-hover:scale-105"
-                                        loading="lazy"
-                                    />
-                                ) : (
-                                    /* Elegant placeholder — TODO: ganti dengan foto asli dari client */
-                                    <div className="w-full h-full rounded-t-3xl bg-gradient-to-br from-[#1a1a2e] via-[#16213e] to-[#0f3460] flex flex-col items-center justify-center gap-3">
-                                        <div className="w-16 h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
-                                            <Handshake size={32} className="text-white/80" />
-                                        </div>
-                                        <span className="text-white/40 text-[10px] tracking-[0.25em] uppercase font-semibold">Partnership</span>
-                                    </div>
-                                )}
+                                <img
+                                    src={unit.image}
+                                    alt={unit.imgAlt}
+                                    className="w-full h-full object-cover object-center rounded-t-3xl transition-transform duration-700 hover:scale-105"
+                                    loading={idx === 0 ? 'eager' : 'lazy'}
+                                />
                             </div>
 
-                            {/* Card Content: Left aligned & balanced height */}
+                            {/* Card Content */}
                             <div className="p-6 sm:p-8 text-left flex flex-col justify-between flex-1">
                                 <div>
                                     <h3 className="font-serif text-2xl font-normal text-charcoal mb-1">
