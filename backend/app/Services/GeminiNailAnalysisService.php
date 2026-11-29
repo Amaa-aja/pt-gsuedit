@@ -84,7 +84,7 @@ class GeminiNailAnalysisService
         // 3. Retry loop (up to maxRetries attempts)
         for ($attempt = 1; $attempt <= $maxRetries; $attempt++) {
             try {
-                $request = Http::timeout(30)->acceptJson();
+                $request = Http::timeout(120)->acceptJson();
 
                 $caBundle = config('services.gemini.ca_bundle');
                 if (!empty($caBundle) && file_exists($caBundle)) {

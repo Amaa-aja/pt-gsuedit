@@ -538,12 +538,12 @@ export default function NailArtDecoratorSection() {
     };
 
     return (
-        <section className="py-16 md:py-24 bg-[#F7F4EF] text-charcoal" id="ai-nail-decorator">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-12 sm:py-16 md:py-24 bg-[#F7F4EF] text-charcoal" id="ai-nail-decorator">
+            <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
                 {/* Section Header */}
                 <motion.div
-                    className="max-w-2xl mb-12 md:mb-16"
+                    className="w-full max-w-2xl mb-8 sm:mb-12 md:mb-16"
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
@@ -609,12 +609,12 @@ export default function NailArtDecoratorSection() {
                 </div>
 
                 {/* TOP ROW: Input & Catalog */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch mb-6 lg:mb-8">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 items-stretch mb-5 sm:mb-8">
 
                     {/* STEP 1: Photo Source & Analysis */}
-                    <div className="bg-white border border-neutral-200 p-6 sm:p-8 rounded-3xl flex flex-col justify-between space-y-6">
-                        <div className="space-y-6">
-                            <div className="flex items-start justify-between gap-4 pb-4 border-b border-neutral-100">
+                    <div className="w-full min-w-0 bg-white border border-neutral-200 p-5 sm:p-8 rounded-3xl flex flex-col justify-between space-y-5 sm:space-y-6">
+                        <div className="space-y-5 sm:space-y-6">
+                            <div className="flex items-start justify-between gap-3 sm:gap-4 pb-4 border-b border-neutral-100">
                                 <div>
                                     <span className="text-[10px] font-semibold tracking-[0.22em] uppercase text-neutral-400">
                                         Langkah 01
@@ -993,9 +993,9 @@ export default function NailArtDecoratorSection() {
                     </div>
 
                     {/* STEP 2: Catalog */}
-                    <div className="bg-white border border-neutral-200 p-6 sm:p-8 rounded-3xl flex flex-col justify-between space-y-6">
-                        <div className="flex items-start justify-between gap-4 pb-4 border-b border-neutral-100">
-                            <div>
+                    <div className="w-full min-w-0 bg-white border border-neutral-200 p-5 sm:p-8 rounded-3xl flex flex-col justify-between space-y-5 sm:space-y-6">
+                            <div className="flex items-start justify-between gap-3 sm:gap-4 pb-4 border-b border-neutral-100">
+                            <div className="min-w-0">
                                 <span className="text-[10px] font-semibold tracking-[0.22em] uppercase text-neutral-400">
                                     Langkah 02
                                 </span>
@@ -1232,7 +1232,7 @@ export default function NailArtDecoratorSection() {
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start">
 
                         {/* Viewer */}
                         <div className="lg:col-span-7">
