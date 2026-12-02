@@ -338,7 +338,7 @@ export default function Navbar({ onOpenContact }) {
                     </div>
                     <div className="flex items-center gap-2">
                         <Mail size={14} className="text-neutral-700" />
-                        <span>gsuexample@gmail.com</span>
+                        <span>giandra.sadawira.utama@gmail.com</span>
                     </div>
                 </div>
             </aside>

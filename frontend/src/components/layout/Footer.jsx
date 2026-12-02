@@ -118,7 +118,7 @@ export default function Footer({ onOpenContact }) {
                                     <MessageCircle size={18} />
                                 </a>
                                 <a 
-                                    href="mailto:gsuexample@gmail.com" 
+                                    href="mailto:giandra.sadawira.utama@gmail.com" 
                                     className="rounded-full border border-white/20 p-2.5 text-neutral-300 hover:text-white hover:border-white hover:bg-white/10 transition-all duration-300 flex items-center justify-center" 
                                     aria-label="Email PT GSU"
                                 >

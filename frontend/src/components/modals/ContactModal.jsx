@@ -197,7 +197,7 @@ export default function ContactModal({ isOpen, onClose, initialDepartment = 'bea
                                     </div>
                                     <div>
                                         <p className="text-[10px] font-semibold text-gray-700">Email Umum</p>
-                                        <p className="text-[11px] text-gray-500">info@ptgsu.co.id</p>
+                                        <p className="text-[11px] text-gray-500">giandra.sadawira.utama@gmail.com</p>
                                     </div>
                                 </div>
                             </div>
