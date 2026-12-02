@@ -178,9 +178,6 @@ export default function PartnershipPage() {
                     <div className="order-2 lg:order-1 bg-charcoal flex flex-col justify-center px-10 sm:px-14 lg:px-16 py-16 lg:py-20 min-h-[520px]">
 
                         {/* Eyebrow — titik tengah, tanpa em dash */}
-                        <span className="text-[9px] font-semibold tracking-[0.3em] uppercase text-nude border border-nude/30 px-3 py-1 w-fit mb-6">
-                            MODEL 01 · UNTUK PEMILIK RUKO
-                        </span>
 
                         <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-white leading-tight mb-6">
                             Ruko Kosong Jadi<br />Mesin Uang Bulanan.
@@ -255,11 +252,6 @@ export default function PartnershipPage() {
                     {/* Teks Model 02 — mobile: order-2, desktop: order-2 (kanan) — STATIC */}
                     <div className="order-2 bg-charcoal-dark flex flex-col justify-center px-10 sm:px-14 lg:px-16 py-16 lg:py-20 min-h-[520px]">
 
-                        {/* Eyebrow — titik tengah, tanpa em dash */}
-                        <span className="text-[9px] font-semibold tracking-[0.3em] uppercase text-nude border border-nude/30 px-3 py-1 w-fit mb-6">
-                            MODEL 02 · UNTUK PEMILIK DANA
-                        </span>
-
                         <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-white leading-tight mb-6">
                             Punya Dana? Ikut Punya Bisnis<br />Kecantikan Tanpa Harus<br />Jadi Bos Salon.
                         </h2>
@@ -319,10 +311,10 @@ export default function PartnershipPage() {
 
                     <div className="flex flex-col lg:flex-row items-center justify-center">
                         {[
-                            { num: '01', label: 'Anda\nBerinvestasi' },
-                            { num: '02', label: 'Kami Bangun\n& Kelola Cabang' },
-                            { num: '03', label: 'Omzet\nMasuk' },
-                            { num: '04', label: 'Bagi Hasil\nBulanan' },
+                            { label: 'Anda\nBerinvestasi' },
+                            { label: 'Kami Bangun\n& Kelola Cabang' },
+                            { label: 'Omzet\nMasuk' },
+                            { label: 'Bagi Hasil\nBulanan' },
                         ].map((step, i, arr) => (
                             <React.Fragment key={i}>
                                 <div
