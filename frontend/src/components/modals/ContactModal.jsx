@@ -129,27 +129,33 @@ export default function ContactModal({ isOpen, onClose, initialDepartment = 'bea
                     <div className="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
 
                         {/* ── Info Cards: Jam & Kontak ───────────────────── */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 sm:items-stretch gap-3">
                             {/* Jam Operasional */}
-                            <div className="bg-[#f9fafb] rounded-2xl p-3.5 border border-gray-100 space-y-2">
-                                <div className="flex items-center gap-1.5 mb-1">
+                            <div className="h-full flex flex-col bg-[#f9fafb] rounded-2xl p-3.5 border border-gray-100">
+                                <div className="flex items-center gap-1.5 mb-2">
                                     <Clock size={13} className="text-[#c49a6c]" />
                                     <span className="text-[10px] font-semibold tracking-widest text-gray-500 uppercase">Jam Operasional</span>
                                 </div>
-                                {OPERATING_HOURS.map((op) => (
-                                    <div key={op.day} className="flex justify-between items-baseline gap-2">
-                                        <span className="text-[11px] text-gray-500">{op.day}</span>
-                                        <span className="text-[11px] font-medium text-[#1f2421] whitespace-nowrap">{op.hours}</span>
-                                    </div>
-                                ))}
+                                <div className="space-y-1">
+                                    {OPERATING_HOURS.map((op) => (
+                                        <div key={op.day} className="flex flex-wrap justify-between items-baseline gap-x-2 gap-y-0.5">
+                                            <span className="text-[11px] text-gray-500">{op.day}</span>
+                                            <span className="text-[11px] font-medium text-[#1f2421] text-right">{op.hours}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                                <p className="mt-auto pt-2.5 border-t border-gray-100 text-[11px] leading-relaxed text-gray-500">
+                                    Datang langsung ke studio kami atau jadwalkan temu janji melalui WhatsApp admin.
+                                </p>
                             </div>
 
                             {/* Kontak per Departemen */}
-                            <div className="bg-[#f9fafb] rounded-2xl p-3.5 border border-gray-100 space-y-2.5">
-                                <div className="flex items-center gap-1.5 mb-1">
+                            <div className="h-full flex flex-col bg-[#f9fafb] rounded-2xl p-3.5 border border-gray-100">
+                                <div className="flex items-center gap-1.5 mb-2">
                                     <Phone size={13} className="text-[#c49a6c]" />
                                     <span className="text-[10px] font-semibold tracking-widest text-gray-500 uppercase">Kontak Langsung</span>
                                 </div>
+                                <div className="flex-1 space-y-2.5">
                                 {DEPARTMENTS.map((dept) => {
                                     const Icon = dept.icon;
                                     return (
@@ -191,14 +197,23 @@ export default function ContactModal({ isOpen, onClose, initialDepartment = 'bea
                                         </div>
                                     );
                                 })}
-                                <div className="flex items-start gap-2 pt-1 border-t border-gray-100">
-                                    <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 bg-blue-50">
-                                        <Mail size={11} className="text-blue-400" />
-                                    </div>
-                                    <div>
-                                        <p className="text-[10px] font-semibold text-gray-700">Email Umum</p>
-                                        <p className="text-[11px] text-gray-500">giandra.sadawira.utama@gmail.com</p>
-                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Email Umum — full width agar alamat tampil utuh */}
+                            <div className="sm:col-span-2 flex items-center gap-2.5 bg-[#f9fafb] rounded-2xl p-3.5 border border-gray-100">
+                                <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-blue-50">
+                                    <Mail size={13} className="text-blue-400" />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                    <p className="text-[10px] font-semibold text-gray-700 leading-tight mb-0.5">Email Umum</p>
+                                    <a
+                                        href="mailto:giandra.sadawira.utama@gmail.com"
+                                        title="giandra.sadawira.utama@gmail.com"
+                                        className="block text-[11px] sm:text-xs md:text-sm font-medium text-gray-600 whitespace-nowrap hover:text-[#c49a6c] transition-colors"
+                                    >
+                                        giandra.sadawira.utama@gmail.com
+                                    </a>
                                 </div>
                             </div>
                         </div>
