@@ -55,11 +55,12 @@ function ScrollToTop() {
     // Re-initialize & refresh AOS positions on every route change
     useEffect(() => {
         AOS.init({
-            duration: 800,
+            duration: 600,
             easing: 'ease-out-cubic',
-            once: false,
+            once: true,
             offset: 40,
-            disableMutationObserver: false
+            disableMutationObserver: false,
+            disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
         });
         setTimeout(() => {
             AOS.refresh();

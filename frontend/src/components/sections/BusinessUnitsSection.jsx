@@ -31,16 +31,17 @@ export default function BusinessUnitsSection() {
             title: 'Partnership',
             subtitle: 'PELUANG KERJASAMA RUKO & INVESTOR',
             // Sapaan "Anda", tanpa em dash
-            description: 'Punya ruko kosong atau dana menganggur? Bangun cabang Shofi Eyelash bersama kami. Anda cukup jadi partner, kami yang jalankan semuanya.',
+            description: 'Punya ruko kosong atau dana menganggur? Bangun cabang Shofi Eyelash bersama kami melalui dua skema kemitraan: Bagi Hasil Omzet untuk pemilik ruko dan investasi untuk pemilik dana. Kami mengelola renovasi, peralatan, tim terapis, hingga promosi, sementara Anda cukup menjadi partner dan memantau laporan omzet yang transparan setiap bulan.',
             /*
-             * Photo by Bia Limova from Pexels: https://www.pexels.com/photo/business-handshake-signifying-partnership-33175648/
-             * Lisensi: Pexels Free
-             * TODO: ganti dengan foto asli dari client bila tersedia
+             * Photo by Felicity Tai from Pexels: https://www.pexels.com/photo/smiling-people-handshaking-on-street-7964477/
+             * Lisensi: Pexels Free (1600x1067, 208 KB)
+             * Sama dengan foto latar Closing Partnership; crop fokus atas-tengah agar subjek terlihat penuh.
              */
             image: '/assets/images/partnership/partnership-handshake.jpg',
+            imgPosition: 'object-[50%_20%]',
             route: '/partnership',
             animClass: 'animate-float',
-            imgAlt: 'Jabat tangan kemitraan bisnis Shofi Eyelash',
+            imgAlt: 'Dua partner bisnis Asia berjabat tangan di depan ruko untuk kemitraan Shofi Eyelash',
         }
     ];
 
@@ -74,7 +75,7 @@ export default function BusinessUnitsSection() {
                                 <img
                                     src={unit.image}
                                     alt={unit.imgAlt}
-                                    className="w-full h-full object-cover object-center rounded-t-3xl transition-transform duration-700 hover:scale-105"
+                                    className={`w-full h-full object-cover ${unit.imgPosition || 'object-center'} rounded-t-3xl transition-transform duration-700 hover:scale-105`}
                                     loading={idx === 0 ? 'eager' : 'lazy'}
                                 />
                             </div>

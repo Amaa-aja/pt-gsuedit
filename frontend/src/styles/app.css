@@ -2257,3 +2257,35 @@ html:has(.shofi-page)::-webkit-scrollbar-thumb:hover {
         transform: none !important;
     }
 }
+
+/* Partnership Page: short 16px AOS fade-up, compositor-friendly hover zoom, reduced-motion safety */
+html:not(.no-js) .partnership-page [data-aos="fade-up"] {
+    transform: translate3d(0, 16px, 0);
+}
+
+html:not(.no-js) .partnership-page [data-aos="fade-up"].aos-animate {
+    transform: translate3d(0, 0, 0);
+}
+
+.partnership-photo-zoom {
+    transition: transform 0.6s ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .partnership-photo-wrap:hover .partnership-photo-zoom {
+        will-change: transform;
+        transform: scale(1.04);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .partnership-page [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .partnership-photo-zoom {
+        transition: none !important;
+    }
+}

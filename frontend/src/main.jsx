@@ -6,10 +6,11 @@ import 'aos/dist/aos.css';
 import './styles/app.css';
 
 AOS.init({
-    duration: 800,
+    duration: 600,
     easing: 'ease-out-cubic',
-    once: false,
-    offset: 60
+    once: true,
+    offset: 40,
+    disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 });
 
 const container = document.getElementById('root');
