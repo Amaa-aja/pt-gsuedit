@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback, useRef } from 'react';
+import React, { useEffect, useCallback, useRef, useState } from 'react';
 import AOS from 'aos';
 import { motion } from 'framer-motion';
 import { Check, ArrowDown, ArrowRight } from 'lucide-react';
@@ -12,13 +12,22 @@ import { getContactSettings, buildWALink } from '../hooks/useContactSettings';
  *   nude DEFAULT     = #c49a6c  |  nude.hover    = #b08556
  *   offwhite         = #fbfbfb
  *
- * Revisi 3:
- *   - Hero: Cabang B (studio-shofi.png 382x510 px, latar blur dekoratif + foto tajam max 382px)
- *   - Model 01 & 02: foto baru sesuai tema + tombol pill ukuran konten
- *   - Animasi Model 01 & 02: hanya elemen kecil (fade-up 16px, max delay 240ms),
- *     foto hanya fade opacity + hover scale(1.04) pada desktop
+ * Revisi 4:
+ *   - Hero: Full-bleed crossfade dengan 2 foto interior studio asli Shofi Eyelash (1024x683 px)
+ *   - Model 01 & 02: foto ruko & investor + animasi AOS teks fade-right (kiri) & fade-left (kanan)
  *   - Closing: foto rule-of-thirds + overlay gelap + scrim radial lokal
  */
+
+const HERO_STUDIO_IMAGES = [
+    {
+        src: '/assets/images/partnership/studio-shofi-1.jpg',
+        alt: 'Interior area pedicure dan foot spa studio Shofi Eyelash',
+    },
+    {
+        src: '/assets/images/partnership/studio-shofi-2.jpg',
+        alt: 'Suasana perawatan nail art dan manicure di studio Shofi Eyelash',
+    },
+];
 
 // ─── Framer Motion helper (hero saja) ────────────────────────────────────────
 const heroStagger = {
@@ -56,16 +65,15 @@ function AjukanBtn({ ctaUrl, large = false }) {
     );
 }
 
-// ─── Checklist item (poin centang) dengan fade-up ringan ──────────────────────
-function CheckItem({ bold, rest, delay = 0 }) {
+// ─── Checklist item (poin centang) dengan AOS ────────────────────────────────
+function CheckItem({ bold, rest, delay = 0, aos = 'fade-up' }) {
     return (
         <li
             className="flex items-start gap-3 text-sm"
-            data-aos="fade-up"
-            data-aos-duration="600"
+            data-aos={aos}
+            data-aos-duration="750"
             data-aos-delay={delay}
-            data-aos-offset="0"
-            data-aos-anchor-placement="top-bottom"
+            data-aos-offset="80"
             data-aos-once="true"
         >
             <span className="mt-0.5 w-4 h-4 flex items-center justify-center shrink-0">
@@ -83,6 +91,7 @@ export default function PartnershipPage() {
     const contacts = getContactSettings();
     const ctaUrl = buildWALink(contacts.waDistributor, WA_MSG);
     const refreshRaf = useRef(null);
+    const [heroIndex, setHeroIndex] = useState(0);
 
     const handleImageLoad = useCallback(() => {
         if (refreshRaf.current) {
@@ -102,6 +111,17 @@ export default function PartnershipPage() {
         };
     }, []);
 
+    useEffect(() => {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) return undefined;
+
+        const timer = setInterval(() => {
+            setHeroIndex((prev) => (prev + 1) % HERO_STUDIO_IMAGES.length);
+        }, 5000);
+
+        return () => clearInterval(timer);
+    }, []);
+
     const scrollToCTA = () => {
         const el = document.getElementById('partnership-cta');
         if (el) {
@@ -114,82 +134,62 @@ export default function PartnershipPage() {
         <div className="partnership-page w-full font-sans bg-charcoal-dark text-white">
 
             {/* ══════════════════════════════════════════════════════════════════
-                1. HERO - Cabang B (studio-shofi.png 382 x 510 px)
-                   Latar blur dekoratif dari foto studio yang sama + overlay gelap.
-                   Foto tajam ditampilkan maksimal 382 px (tanpa upscale / object-cover).
-                   TODO: ganti dengan foto asli resolusi tinggi dari Shofi Eyelash agar hero bisa full-bleed
+                1. HERO - Full-bleed crossfade dengan 2 foto studio asli Shofi Eyelash
             ══════════════════════════════════════════════════════════════════ */}
-            <section className="relative w-full min-h-[85vh] lg:min-h-screen flex items-center py-24 lg:py-28 overflow-clip bg-charcoal-dark">
-                {/* Decorative blurred background */}
-                <div className="absolute inset-0 w-full h-full z-0 overflow-hidden" aria-hidden="true">
-                    <img
-                        src="/images/partnership/studio-shofi.png"
-                        alt=""
-                        aria-hidden="true"
-                        width={382}
-                        height={510}
-                        className="w-full h-full object-cover object-center scale-[1.2] blur-[28px] brightness-[0.4]"
-                        loading="eager"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/55 to-black/75" />
-                </div>
-
-                {/* 2-Column Hero Grid: desktop kiri teks / kanan foto; mobile teks atas / foto bawah */}
-                <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
-
-                    {/* Kiri: Headline, sub-headline, CTA */}
-                    <motion.div
-                        className="lg:col-span-7 text-center lg:text-left"
-                        variants={heroStagger}
-                        initial="hidden"
-                        animate="show"
-                    >
-                        <motion.h1
-                            variants={heroFadeUp}
-                            className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-normal leading-tight tracking-wide text-white mb-6"
-                        >
-                            Punya Ruko atau Dana Nganggur?<br />
-                            <span className="text-nude">Biar Shofi yang Kerja, Kamu yang Panen.</span>
-                        </motion.h1>
-
-                        <motion.p
-                            variants={heroFadeUp}
-                            className="text-neutral-200 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0 mb-10"
-                        >
-                            Peluang kemitraan eksklusif ekspansi Shofi Eyelash. Tanpa perlu paham bisnis
-                            kecantikan atau urus operasional. Cukup jadi partner, kami kelola semuanya.
-                        </motion.p>
-
-                        <motion.button
-                            variants={heroFadeUp}
-                            type="button"
-                            onClick={scrollToCTA}
-                            className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-white/80 hover:text-white transition-colors"
-                        >
-                            <span>LIHAT PELUANG KERJASAMA</span>
-                            <ArrowDown size={14} className="animate-bounce" />
-                        </motion.button>
-                    </motion.div>
-
-                    {/* Kanan: Foto tajam studio asli Shofi (maks 382 x 510 px, tanpa upscale) */}
-                    <motion.div
-                        className="lg:col-span-5 flex justify-center lg:justify-end"
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.65, delay: 0.15, ease: 'easeOut' }}
-                    >
+            <section className="hero-fullscreen relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden bg-charcoal">
+                {/* Full-bleed studio background slideshow */}
+                <div className="hero-media absolute inset-0 w-full h-full z-0">
+                    {HERO_STUDIO_IMAGES.map((img, idx) => (
                         <img
-                            src="/images/partnership/studio-shofi.png"
-                            alt="Interior studio nail art dan foot spa asli Shofi Eyelash"
-                            width={382}
-                            height={510}
-                            fetchPriority="high"
+                            key={img.src}
+                            src={img.src}
+                            alt={img.alt}
+                            width={1024}
+                            height={683}
+                            fetchPriority={idx === 0 ? 'high' : 'auto'}
                             loading="eager"
-                            onLoad={handleImageLoad}
-                            className="w-[min(100%,382px)] max-w-[382px] h-auto rounded-[24px] border border-[#C9A27E]/40 shadow-2xl block mx-auto lg:mx-0"
+                            onLoad={idx === 0 ? handleImageLoad : undefined}
+                            className={`absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.58] transition-opacity duration-1000 ease-in-out ${
+                                heroIndex === idx ? 'opacity-100' : 'opacity-0'
+                            }`}
                         />
-                    </motion.div>
+                    ))}
+                    <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-black/65 via-black/45 to-black/80" />
                 </div>
+
+                {/* Centered Hero Content */}
+                <motion.div
+                    className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center"
+                    variants={heroStagger}
+                    initial="hidden"
+                    animate="show"
+                >
+                    <motion.h1
+                        variants={heroFadeUp}
+                        className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-normal leading-tight tracking-wide text-white mb-6 drop-shadow-md"
+                    >
+                        Punya Ruko atau Dana Nganggur?<br />
+                        <span className="text-nude">Biar Shofi yang Kerja, Kamu yang Panen.</span>
+                    </motion.h1>
+
+                    <motion.p
+                        variants={heroFadeUp}
+                        className="text-neutral-200 text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-10"
+                    >
+                        Peluang kemitraan eksklusif ekspansi Shofi Eyelash. Tanpa perlu paham bisnis
+                        kecantikan atau urus operasional. Cukup jadi partner, kami kelola semuanya.
+                    </motion.p>
+
+                    <motion.button
+                        variants={heroFadeUp}
+                        type="button"
+                        onClick={scrollToCTA}
+                        className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-white/85 hover:text-white transition-colors"
+                    >
+                        <span>LIHAT PELUANG KERJASAMA</span>
+                        <ArrowDown size={14} className="animate-bounce" />
+                    </motion.button>
+                </motion.div>
             </section>
 
             {/* ══════════════════════════════════════════════════════════════════
@@ -237,11 +237,10 @@ export default function PartnershipPage() {
                         {/* Eyebrow */}
                         <span
                             className="text-[9px] font-semibold tracking-[0.3em] uppercase text-nude border border-nude/30 px-3 py-1 w-fit mb-6"
-                            data-aos="fade-up"
-                            data-aos-duration="600"
+                            data-aos="fade-right"
+                            data-aos-duration="750"
                             data-aos-delay="0"
-                            data-aos-offset="0"
-                            data-aos-anchor-placement="top-bottom"
+                            data-aos-offset="80"
                             data-aos-once="true"
                         >
                             MODEL 01 · UNTUK PEMILIK RUKO
@@ -249,11 +248,10 @@ export default function PartnershipPage() {
 
                         <h2
                             className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-white leading-tight mb-6"
-                            data-aos="fade-up"
-                            data-aos-duration="600"
+                            data-aos="fade-right"
+                            data-aos-duration="750"
                             data-aos-delay="60"
-                            data-aos-offset="0"
-                            data-aos-anchor-placement="top-bottom"
+                            data-aos-offset="80"
                             data-aos-once="true"
                         >
                             Ruko Kosong Jadi<br />Mesin Uang Bulanan.
@@ -262,11 +260,10 @@ export default function PartnershipPage() {
                         {/* Deskripsi */}
                         <p
                             className="text-neutral-400 text-sm leading-relaxed mb-8"
-                            data-aos="fade-up"
-                            data-aos-duration="600"
+                            data-aos="fade-right"
+                            data-aos-duration="750"
                             data-aos-delay="120"
-                            data-aos-offset="0"
-                            data-aos-anchor-placement="top-bottom"
+                            data-aos-offset="80"
                             data-aos-once="true"
                         >
                             Jangan biarkan ruko Anda terus menguras biaya perawatan tanpa pemasukan.
@@ -279,11 +276,10 @@ export default function PartnershipPage() {
                         <div className="mb-8">
                             <p
                                 className="text-[10px] font-semibold tracking-[0.2em] uppercase text-nude/70 mb-4"
-                                data-aos="fade-up"
-                                data-aos-duration="600"
+                                data-aos="fade-right"
+                                data-aos-duration="750"
                                 data-aos-delay="180"
-                                data-aos-offset="0"
-                                data-aos-anchor-placement="top-bottom"
+                                data-aos-offset="80"
                                 data-aos-once="true"
                             >
                                 YANG ANDA DAPAT
@@ -293,21 +289,25 @@ export default function PartnershipPage() {
                                     bold="Bagi Hasil Omzet:"
                                     rest=" Potensi profit ikut naik saat studio ramai, bukan sekadar harga sewa mati."
                                     delay={0}
+                                    aos="fade-right"
                                 />
                                 <CheckItem
                                     bold="Nol Modal & Terima Beres:"
                                     rest=" Renovasi, peralatan, karyawan, hingga promosi 100% kami yang urus."
                                     delay={60}
+                                    aos="fade-right"
                                 />
                                 <CheckItem
                                     bold="Aset Terawat:"
                                     rest=" Properti Anda terjaga kebersihannya dan nilai investasinya ikut naik."
                                     delay={120}
+                                    aos="fade-right"
                                 />
                                 <CheckItem
                                     bold="Laporan Transparan:"
                                     rest=" Pantau omzet langsung dari sistem kasir kapan saja."
                                     delay={180}
+                                    aos="fade-right"
                                 />
                             </ul>
                         </div>
@@ -315,11 +315,10 @@ export default function PartnershipPage() {
                         {/* Callout - SYARAT RUKO */}
                         <div
                             className="border-l-2 border-nude pl-4 py-2 mb-2"
-                            data-aos="fade-up"
-                            data-aos-duration="600"
+                            data-aos="fade-right"
+                            data-aos-duration="750"
                             data-aos-delay="240"
-                            data-aos-offset="0"
-                            data-aos-anchor-placement="top-bottom"
+                            data-aos-offset="80"
                             data-aos-once="true"
                         >
                             <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-nude mb-1">
@@ -332,11 +331,10 @@ export default function PartnershipPage() {
 
                         <div
                             className="self-start mt-8"
-                            data-aos="fade-up"
-                            data-aos-duration="600"
+                            data-aos="fade-right"
+                            data-aos-duration="750"
                             data-aos-delay="240"
-                            data-aos-offset="0"
-                            data-aos-anchor-placement="top-bottom"
+                            data-aos-offset="80"
                             data-aos-once="true"
                         >
                             <AjukanBtn ctaUrl={ctaUrl} />
@@ -381,11 +379,10 @@ export default function PartnershipPage() {
                         {/* Eyebrow */}
                         <span
                             className="text-[9px] font-semibold tracking-[0.3em] uppercase text-nude border border-nude/30 px-3 py-1 w-fit mb-6"
-                            data-aos="fade-up"
-                            data-aos-duration="600"
+                            data-aos="fade-left"
+                            data-aos-duration="750"
                             data-aos-delay="0"
-                            data-aos-offset="0"
-                            data-aos-anchor-placement="top-bottom"
+                            data-aos-offset="80"
                             data-aos-once="true"
                         >
                             MODEL 02 · UNTUK PEMILIK DANA
@@ -393,11 +390,10 @@ export default function PartnershipPage() {
 
                         <h2
                             className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-white leading-tight mb-6"
-                            data-aos="fade-up"
-                            data-aos-duration="600"
+                            data-aos="fade-left"
+                            data-aos-duration="750"
                             data-aos-delay="60"
-                            data-aos-offset="0"
-                            data-aos-anchor-placement="top-bottom"
+                            data-aos-offset="80"
                             data-aos-once="true"
                         >
                             Punya Dana? Ikut Punya Bisnis<br />Kecantikan Tanpa Harus<br />Jadi Bos Salon.
@@ -406,11 +402,10 @@ export default function PartnershipPage() {
                         {/* Deskripsi */}
                         <p
                             className="text-neutral-400 text-sm leading-relaxed mb-8"
-                            data-aos="fade-up"
-                            data-aos-duration="600"
+                            data-aos="fade-left"
+                            data-aos-duration="750"
                             data-aos-delay="120"
-                            data-aos-offset="0"
-                            data-aos-anchor-placement="top-bottom"
+                            data-aos-offset="80"
                             data-aos-once="true"
                         >
                             Nikmati potensi profit besar industri kecantikan tanpa pusing urus terapis,
@@ -422,11 +417,10 @@ export default function PartnershipPage() {
                         <div className="mb-8">
                             <p
                                 className="text-[10px] font-semibold tracking-[0.2em] uppercase text-nude/70 mb-4"
-                                data-aos="fade-up"
-                                data-aos-duration="600"
+                                data-aos="fade-left"
+                                data-aos-duration="750"
                                 data-aos-delay="180"
-                                data-aos-offset="0"
-                                data-aos-anchor-placement="top-bottom"
+                                data-aos-offset="80"
                                 data-aos-once="true"
                             >
                                 KENAPA SHOFI BEDA DARI INVESTASI LAIN?
@@ -436,32 +430,35 @@ export default function PartnershipPage() {
                                     bold="Sistem Sudah Terbukti:"
                                     rest=" Bukan mulai dari nol; cabang baru tinggal menduplikasi brand, SOP, dan basis pelanggan setia Shofi di Wonogiri."
                                     delay={0}
+                                    aos="fade-left"
                                 />
                                 <CheckItem
                                     bold="Perputaran Uang Cepat:"
                                     rest=" Layanan eyelash memiliki tingkat repeat order tinggi setiap 2 hingga 3 minggu sekali, bukan bisnis musiman."
                                     delay={60}
+                                    aos="fade-left"
                                 />
                                 <CheckItem
                                     bold="Alokasi Aset Jelas:"
                                     rest=" Dana Anda dialokasikan langsung pada aset fisik, yaitu renovasi studio, peralatan premium, dan stok produk."
                                     delay={120}
+                                    aos="fade-left"
                                 />
                                 <CheckItem
                                     bold="Risiko Terukur & Transparan:"
                                     rest=" Dapatkan proyeksi omzet, perhitungan titik impas (BEP), dan skema bagi hasil yang jelas sebelum berinvestasi."
                                     delay={180}
+                                    aos="fade-left"
                                 />
                             </ul>
                         </div>
 
                         <div
                             className="self-start mt-8"
-                            data-aos="fade-up"
-                            data-aos-duration="600"
+                            data-aos="fade-left"
+                            data-aos-duration="750"
                             data-aos-delay="240"
-                            data-aos-offset="0"
-                            data-aos-anchor-placement="top-bottom"
+                            data-aos-offset="80"
                             data-aos-once="true"
                         >
                             <AjukanBtn ctaUrl={ctaUrl} />
@@ -479,8 +476,7 @@ export default function PartnershipPage() {
                         className="text-center text-[10px] font-semibold tracking-[0.35em] uppercase text-nude mb-12"
                         data-aos="fade-up"
                         data-aos-duration="600"
-                        data-aos-offset="0"
-                        data-aos-anchor-placement="top-bottom"
+                        data-aos-offset="80"
                         data-aos-once="true"
                     >
                         SKEMA SEDERHANA
@@ -497,10 +493,9 @@ export default function PartnershipPage() {
                                 <div
                                     className="flex flex-col items-center text-center px-6 py-4 min-w-[140px]"
                                     data-aos="fade-up"
-                                    data-aos-delay={i * 60}
-                                    data-aos-duration="600"
-                                    data-aos-offset="0"
-                                    data-aos-anchor-placement="top-bottom"
+                                    data-aos-delay={i * 80}
+                                    data-aos-duration="650"
+                                    data-aos-offset="80"
                                     data-aos-once="true"
                                 >
                                     <span className="font-serif text-3xl text-nude/30 font-normal leading-none mb-2">
@@ -515,10 +510,9 @@ export default function PartnershipPage() {
                                     <div
                                         className="flex items-center justify-center"
                                         data-aos="fade-up"
-                                        data-aos-delay={i * 60 + 30}
+                                        data-aos-delay={i * 80 + 40}
                                         data-aos-duration="500"
-                                        data-aos-offset="0"
-                                        data-aos-anchor-placement="top-bottom"
+                                        data-aos-offset="80"
                                         data-aos-once="true"
                                     >
                                         <ArrowRight
@@ -576,10 +570,9 @@ export default function PartnershipPage() {
                     {/* Eyebrow chip */}
                     <span
                         className="inline-block text-[10px] font-semibold tracking-[0.3em] uppercase mb-6 px-4 py-1.5 bg-[rgba(20,20,20,0.75)] text-[#DFB88E] border border-[#C9A27E]/60"
-                        data-aos="fade-up"
+                        data-aos="fade-down"
                         data-aos-duration="600"
-                        data-aos-offset="0"
-                        data-aos-anchor-placement="top-bottom"
+                        data-aos-offset="80"
                         data-aos-once="true"
                     >
                         SLOT TERBATAS
@@ -589,11 +582,10 @@ export default function PartnershipPage() {
                     <h2
                         className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white leading-tight mb-8"
                         style={{ textShadow: '0 2px 14px rgba(0,0,0,.6)' }}
-                        data-aos="fade-up"
-                        data-aos-delay="60"
-                        data-aos-duration="600"
-                        data-aos-offset="0"
-                        data-aos-anchor-placement="top-bottom"
+                        data-aos="zoom-in"
+                        data-aos-delay="100"
+                        data-aos-duration="750"
+                        data-aos-offset="80"
                         data-aos-once="true"
                     >
                         Kami Hanya Buka 1 Cabang<br />di Tiap Kota.
@@ -604,10 +596,9 @@ export default function PartnershipPage() {
                         className="text-white/[.94] text-base sm:text-[17px] leading-relaxed mb-10 text-center"
                         style={{ textShadow: '0 1px 12px rgba(0,0,0,.6)' }}
                         data-aos="fade-up"
-                        data-aos-delay="120"
-                        data-aos-duration="600"
-                        data-aos-offset="0"
-                        data-aos-anchor-placement="top-bottom"
+                        data-aos-delay="200"
+                        data-aos-duration="700"
+                        data-aos-offset="80"
                         data-aos-once="true"
                     >
                         Satu kota, satu partner. Kami mencari mitra dengan lokasi strategis dan visi
@@ -618,11 +609,10 @@ export default function PartnershipPage() {
                     {/* CTA Button + micro-copy */}
                     <div
                         className="flex flex-col items-center"
-                        data-aos="fade-up"
-                        data-aos-delay="180"
-                        data-aos-duration="600"
-                        data-aos-offset="0"
-                        data-aos-anchor-placement="top-bottom"
+                        data-aos="zoom-in-up"
+                        data-aos-delay="300"
+                        data-aos-duration="700"
+                        data-aos-offset="80"
                         data-aos-once="true"
                     >
                         <AjukanBtn ctaUrl={ctaUrl} large />
